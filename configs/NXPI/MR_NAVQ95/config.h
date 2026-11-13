@@ -30,7 +30,7 @@
 // What this board's System Manager configuration grants the M7.
 #define NXP_SCMI_MU             MU5_MUA
 // LPUART2, LPUART5 and LPUART7.
-#define NXP_LPUART_INSTANCE_MASK ((1 << 2) | (1 << 5) | (1 << 7))
+#define NXP_LPUART_INSTANCE_MASK ((1 << 2) | (1 << 5) | (1 << 6) | (1 << 7))
 // TPM3 to TPM5; TPM1 and TPM2 stay with the always on domain and TPM6 faults.
 #define NXP_TPM_INSTANCE_MASK   ((1 << 3) | (1 << 4) | (1 << 5))
 // eDMA2 channels 30 to 59; Linux keeps the rest.
@@ -58,19 +58,32 @@
 #define UART2_RX_PIN            UART2_RXD
 #define UART5_TX_PIN            GPIO_IO00
 #define UART5_RX_PIN            GPIO_IO01
-// #define UART6_TX_PIN            GPIO_IO04            // J9 pin 2
-// #define UART6_RX_PIN            GPIO_IO05            // J9 pin 5
+#define UART6_TX_PIN            GPIO_IO04            // J9 pin 2
+#define UART6_RX_PIN            GPIO_IO05            // J9 pin 5
 #define UART7_TX_PIN            GPIO_IO08            // J14
 #define UART7_RX_PIN            GPIO_IO09            // J14
 
 #define MSP_UART                SERIAL_PORT_USART2
-#define SERIALRX_UART           SERIAL_PORT_UART7
+#define SERIALRX_UART           SERIAL_PORT_UART6
 #define SERIALRX_PROVIDER       SERIALRX_SBUS
 #define DEFAULT_RX_FEATURE      FEATURE_RX_SERIAL
 
 // Linux on the A55 over rpmsg: MSP and the CLI on /dev/ttyBF, the configuration
 // and the blackbox logs in /betaflight.
-#define USE_RPMSG
+//#define USE_RPMSG
+
+// Blackbox logs on SD card
+#define USE_SDCARD
+#define USE_SDCARD_SDIO
+#define SDIO_DEVICE             SDIODEV_2
+#define SDIO_USE_4BIT           true
+#define SDIO_CK_PIN             SD2_CLK
+#define SDIO_CMD_PIN            SD2_CMD
+#define SDIO_D0_PIN             SD2_DATA0
+#define SDIO_D1_PIN             SD2_DATA1
+#define SDIO_D2_PIN             SD2_DATA2
+#define SDIO_D3_PIN             SD2_DATA3
+#define DEFAULT_BLACKBOX_DEVICE BLACKBOX_DEVICE_SDCARD
 
 #ifndef USE_GPS
     #define USE_GPS
@@ -156,4 +169,4 @@
 #define DEFAULT_VOLTAGE_METER_MULTIPLIER  1
 #define DEFAULT_CURRENT_METER_SOURCE      CURRENT_METER_NONE
 
-// No USB, SD card, flash or LED pins are defined.
+// No USB, flash or LED pins are defined.
