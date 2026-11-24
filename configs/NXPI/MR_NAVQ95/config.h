@@ -29,8 +29,10 @@
 
 // What this board's System Manager configuration grants the M7.
 #define NXP_SCMI_MU             MU5_MUA
-// LPUART2, LPUART5 and LPUART7.
+// LPUART2, LPUART5, LPUART6 and LPUART7.
 #define NXP_LPUART_INSTANCE_MASK ((1 << 2) | (1 << 5) | (1 << 6) | (1 << 7))
+// GPIO2 and GPIO5.
+#define NXP_GPIO_INSTANCE_MASK  ((1 << 2) | (1 << 5))
 // TPM3 to TPM5; TPM1 and TPM2 stay with the always on domain and TPM6 faults.
 #define NXP_TPM_INSTANCE_MASK   ((1 << 3) | (1 << 4) | (1 << 5))
 // eDMA2 channels 30 to 59; Linux keeps the rest.
@@ -109,8 +111,8 @@
 #define BEEPER_PIN              GPIO_IO23
 
 // An ICM-45686 on LPSPI1 and a BMI088 on LPSPI8; the BMI088 has no Betaflight
-// driver, so LPSPI8 is left without pins. Chip select is a plain GPIO, not the
-// LPSPI hardware select.
+// driver, so LPSPI8 is left without pins. The ICM-45686 chip select is the LPSPI1
+// hardware select PCS0.
 #define USE_ACC
 #define USE_GYRO
 #define USE_ACCGYRO_ICM45686
@@ -120,7 +122,7 @@
 #define SPI1_SDO_PIN            SAI1_RXD0            // MOSI
 
 #define GYRO_1_SPI_INSTANCE     SPI1
-#define GYRO_1_CS_PIN           SAI1_TXFS            // GPIO1_IO11
+#define GYRO_1_CS_PIN           SAI1_TXFS            // LPSPI1_PCS0
 #define GYRO_1_EXTI_PIN         XSPI1_SS1_B          // GPIO5_IO11
 
 // The gyro is mounted flipped, so its alignment is CW0_DEG_FLIP.
