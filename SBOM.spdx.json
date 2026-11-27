@@ -1,0 +1,52 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2026-11-27T12:52:55Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.28"
+  },
+  "name": "robotics-betaflight-config-0.8.0",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://nxp.com/spdx/3bc5697b-79a5-4ee6-ab5a-2563824994e2",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-3bc5697b-79a5-4ee6-ab5a-2563824994e2",
+      "name": "robotics-betaflight-config",
+      "versionInfo": "0.8.0",
+      "licenseConcluded": "(GPL-3.0-only)",
+      "licenseDeclared": "(GPL-3.0-only)",
+      "downloadLocation": "https://github.com/NXP-Robotics/robotics-betaflight-config",
+      "originator": "Organization: NXP",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-fc6a19a2-4327-4c1a-9dc6-824b07f9b3c2",
+      "name": "betaflight/config",
+      "versionInfo": "3a406c5",
+      "licenseConcluded": "GPL-3.0-only",
+      "licenseDeclared": "GPL-3.0-only",
+      "downloadLocation": "https://github.com/betaflight/config",
+      "originator": "Organization: betaflight",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-3bc5697b-79a5-4ee6-ab5a-2563824994e2"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-3bc5697b-79a5-4ee6-ab5a-2563824994e2",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-fc6a19a2-4327-4c1a-9dc6-824b07f9b3c2"
+    }
+  ]
+}
