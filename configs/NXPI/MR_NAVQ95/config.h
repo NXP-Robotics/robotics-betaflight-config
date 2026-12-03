@@ -157,6 +157,8 @@
 // The BMM350 is rotated 90 degrees and flipped, so its alignment is CW90_DEG_FLIP.
 #define USE_MAG
 #define MAG_I2C_INSTANCE        I2CDEV_1
+#define MAG_I2C_ADDRESS         0x14            // BMM350, ADSEL to GND
+#define DEFAULT_MAG_DEVICE      MAG_BMM350
 #define MAG_ALIGN               CW90_DEG_FLIP
 
 // Analog inputs by ADC channel: VIN on channel 0 is the battery voltage and the
