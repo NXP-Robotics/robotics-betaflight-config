@@ -18,6 +18,8 @@
  *
  * If not, see <http://www.gnu.org/licenses/>.
  */
+ 
+ /* Copyright 2026 NXP */
 
 #pragma once
 
